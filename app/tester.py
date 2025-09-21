@@ -1,29 +1,34 @@
 import asyncio
-import json
 from app.news_writer import generate_article
-from app.html_formatter import format_article_in_html
-
 
 async def event_loop():
     topic = """
-    COMUNICATO STAMPA
-MANIFESTAZIONE “PESA VEGIA 2025”: MASSIMA ATTENZIONE PER GARANTIRE LA SICUREZZA
-Si è svolta oggi presso la Prefettura di Lecco una riunione del Comitato provinciale per l’ordine e la sicurezza pubblica dedicata all’esame delle misure di sicurezza per la manifestazione “Pesa Vegia 2025”, in programma il 5 gennaio 2025 nel comune di Bellano. 
-L’incontro, presieduto dal prefetto Sergio Pomponio, ha visto la partecipazione del sindaco di Bellano Antonio Rusconi, del questore Stefania Marrazzo, dei comandanti provinciali dell’Arma dei Carabinieri, Nicola Melidonis, e della Guardia di Finanza, Massimo Ghibaudo, dell’ing. Antonio Dusi dei Vigili del Fuoco, del Direttore dell’ASST del 118 Mario Cerino, del comandante della Polizia Provinciale Gerolamo Quadrio e degli organizzatori della manifestazione.
-L’evento, di rilevante importanza culturale e storica per il territorio, richiama ogni anno migliaia di partecipanti, richiedendo una pianificazione accurata per garantire la sicurezza pubblica.
-Durante la riunione, il Prefetto ha sottolineato la necessità di adottare un approccio prudenziale, tenendo conto delle recenti direttive in materia di sicurezza per le manifestazioni pubbliche e di eventi internazionali che impongono un rafforzamento delle misure preventive. Tra le principali decisioni emerse, figurano:
-divieto di vendita di bevande alcoliche durante l’intero svolgimento della manifestazione;
-chiusura al traffico della strada provinciale principale per agevolare il controllo degli accessi;
-installazione di barriere fisiche e mezzi pesanti per prevenire ingressi non autorizzati;
-potenziamento del servizio di vigilanza, con un maggiore coinvolgimento della Polizia Locale e degli operatori di sicurezza privata;
-presidi sanitari e di emergenza strategicamente posizionati, con ambulanze e un distaccamento dei Vigili del Fuoco pronti a intervenire.
-Il piano di sicurezza prevede inoltre la suddivisione dell’area dell’evento in sub-aree per migliorare la gestione dei flussi e garantire percorsi di deflusso sempre percorribili. È stato confermato il supporto logistico tramite parcheggi esterni, navette comunali e l’utilizzo della rete ferroviaria e dei collegamenti via battello.
-“L’attenzione è massima affinché questa manifestazione, autentico testimone della nostra memoria storica e custode di antiche tradizioni, possa svolgersi in condizioni di assoluta sicurezza e serenità. La sinergia tra istituzioni, enti locali e organizzatori non solo garantisce un’organizzazione accurata, ma celebra il valore culturale e identitario di un evento che attraversa il tempo, rafforzando il legame profondo tra comunità e territorio,” ha dichiarato il Prefetto al termine dell’incontro.
+Ministero dell’istruzione e del merito Ufficio Scolastico Regionale per la Lombardia
+Ufficio VII – Ambito territoriale di Lecco e attività esercitate a livello regionale
+in merito al personale della scuola Area Autonomia
+Piazza Stazione, 4 – 23900 Lecco
 
-Lecco, 27 dicembre 2024
+Avvio dell’anno scolastico 2025/2026: concluse le procedure di assunzione di nuovo personale della scuola gestite dall’Ufficio Scolastico Territoriale di Lecco
+Con la chiusura delle procedure di reclutamento, la provincia di Lecco si presenta pronta ad affrontare domani l’avvio del nuovo anno scolastico.
+Di seguito il quadro complessivo delle assunzioni effettuate.
+Il totale delle assunzioni a tempo indeterminato di personale docente a Lecco è di 123
+unità.
+I posti di sostegno residuati dalle ordinarie immissioni in ruolo sono stati assegnati,
+con contratto a tempo determinato finalizzato al ruolo, ai docenti iscritti nella prima fascia delle graduatorie provinciali per le supplenze. In particolare sono state 15 le assunzioni da graduatorie di merito finalizzate al ruolo: 4 riferite alla scuola primaria, 3 alla scuola secondaria di I grado e 8 alla scuola secondaria di II grado.
+Gli ulteriori posti, in totale 5 alla scuola dell’infanzia, residuati all’esito della procedura appena citata, sono stati assegnati mediante la cosiddetta “call veloce”, finalizzata all’assunzione in regione diversa da quella di pertinenza delle graduatorie in cui i partecipanti risultano inclusi.
+In questo anno scolastico ha avuto applicazione il D.M. 32/2025 tramite cui è stato possibile confermare 169 docenti su posto di sostegno: 2 docenti alla scuola dell’infanzia, 66 alla scuola primaria, 49 alla scuola secondaria di I grado e 52 alla scuola secondaria di II grado
+Il totale delle nomine a tempo determinato da graduatorie provinciali per le supplenze è pari a 779 (di cui 169 derivanti da conferma di posti di sostegno e 610 da Graduatorie Provinciali per le Supplenze - GPS)
+Le assunzioni di personale docente da GPS su posto di sostegno sono state 257: 35 riferite alla Scuola dell’Infanzia, 59 alla Scuola Primaria, 110 alla Secondaria di I grado e 53 alla Secondaria di II grado.
+Per quanto riguarda il personale amministrativo e ausiliario, sono 65 le assunzioni a tempo indeterminato (5 assistenti tecnici, 15 assistenti amministrativi e 45 collaboratori scolastici) e 185 quelle a tempo determinato (13 assistenti tecnici, 36 assistenti amministrativi e 136 collaboratori scolastici).
+Le operazioni si sono svolte a ritmo serrato e si sono concluse positivamente. Il personale dell’Ufficio ha garantito, anche durante il periodo estivo, il massimo impegno per consentire il regolare avvio dell’anno scolastico.
+Il dirigente dell’Ufficio VII, prof. Adamo Castelnuovo, ha espresso “soddisfazione per l’efficienza e la sollecitudine manifestata da tutto il personale dell’Ufficio Scolastico di Lecco, che ha assicurato la puntualità delle operazioni di reclutamento e fornito sostegno alle numerose richieste di assistenza provenienti dal personale docente, amministrativo e ausiliario”.
+ 
+Il Dirigente Castelnuovo, in occasione del completamento delle procedure, ha voluto ringraziare tutto il personale dell’Ufficio e le organizzazioni sindacali di categoria per il contributo concreto al buon esito delle attività.
+Con l’occasione, il Provveditore estende un cordiale saluto alla comunità scolastica, alle Istituzioni, agli studenti e alle famiglie, augurando da oggi un sereno e proficuo inizio dell’anno scolastico.
+Lecco, 2 settembre 2025
     """
 
-    article = await generate_article(article_type='cronaca', article_source=topic)
+    article = await generate_article(article_type='intervista', article_source=topic)
     print(article)
     return article
 

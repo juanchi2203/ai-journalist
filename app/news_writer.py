@@ -15,7 +15,14 @@ async def generate_article(
         article_type: Literal["editoriale", "cronaca", "intervista"],
         article_source: str
 ):
-    ''' Function that generates a news article based on the provided type and source text. '''
+    ''' Function that generates an article based on the provided type and source text.
+
+    Parameters:
+    - article_type: The type of article to generate. Must be one of "editoriale", "cronaca", or "intervista".
+    - article_source: The source text from which to generate the article.
+    Returns:
+    - The generated article in HTML format.
+     '''
 
     logger.info('Extracting source publication date to normalize source text.')
     extracted_source_date = json.loads(await _extract_source_date(article_source))
@@ -72,7 +79,11 @@ async def _extract_source_date(source: str):
     Function that extracts the publication date from the source text using an LLM.
     What for?: To normalize deictic temporal expressions in the source text (e.g., "yesterday", "today", "last week") using absolute dates.
     This is important to avoid misinterpretations by the LLM when writing the article.
-    The function returns the publication date in 'yyyy/mm/dd' format.
+
+    Parameters:
+    - source: The source text from which to extract the publication date.
+    Returns:
+    - The extracted publication date in 'yyyy/mm/dd' format.
     '''
 
     user_prompt = """Che giorno è stata pubblicata questa fonte? Risponde seguendo il pattern: 'yyyy/mm/dd'.
@@ -115,7 +126,12 @@ async def _extract_source_date(source: str):
 def _normalize_source_time(source: str, publication_date: str):
     '''
     Function that normalizes deictic temporal expressions in the source text using the extracted publication date.
-    This is important to avoid misinterpretations by the LLM when writing the article.
+
+    Parameters:
+    - source: The source text in which to normalize deictic temporal expressions.
+    - publication_date: The publication date of the source in 'yyyy/mm/dd' format.
+    Returns:
+    - The source text with normalized deictic temporal expressions.
     '''
 
     source_date = datetime.strptime(publication_date, "%Y/%m/%d")

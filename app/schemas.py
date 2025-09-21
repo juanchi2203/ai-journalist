@@ -13,7 +13,7 @@ class EditorialeSchema(BaseModel):
 
 class CronacaSchema(BaseModel):
     occhiello: str = Field(description="A brief introductory phrase that sets the context in markdown format (*italic*)")
-    title: str = Field(description="An objective title that tells Who, What, When, Where in 10 words in markdown format (# heading 1)")
+    title: str = Field(description="An objective title in markdown format (# heading 1) that tells Who, What, When, Where in 10 words")
     catenaccio: str = Field(description="A brief summary in 20 words that provides additional context to the title in markdown format (**bold**)")
     body: List[str] = Field(
         description="A list of paragraphs in markdown format organized following the 5-W philosophy: what, who, when, where, why"

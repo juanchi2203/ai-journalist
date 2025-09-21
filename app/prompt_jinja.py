@@ -42,7 +42,7 @@ Sai identificare le informazioni più importanti seguendo le linee guide delle 5
 
 %% STRUTTURA IN MARKDOWN %%
 [*occhiello*] - Un breve frase introduttiva che contestualizza l'articolo.
-[# Titolo] - Un titolo oggettivo che risponde a Who, What, When, Where in 10 parole.
+[# Title] - Un titolo oggettivo che risponde a Who, What, When, Where in 10 parole.
 [**Catenaccio**] - Un breve sommario in 20 parole che fornisce un contesto aggiuntivo al titolo.
 [Corpo] - Organizza il corpo in paragrafi che seguono la filosofia delle 5 W: what, who, when, where, why.
 
