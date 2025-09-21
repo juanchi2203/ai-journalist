@@ -28,7 +28,7 @@ Con l’occasione, il Provveditore estende un cordiale saluto alla comunità sco
 Lecco, 2 settembre 2025
     """
 
-    article = await generate_article(article_type='intervista', article_source=topic)
+    article = await generate_article(article_type='editoriale', article_source=topic)
     print(article)
     return article
 

@@ -11,7 +11,7 @@ AI-powered article generator in Italian.
 2. Install requirements: `pip install -r requirements.txt`
 3. Set your OpenAI API key as an environment variable.
 4. Run the demo in tester.py
-5. Change the topic value and the article genre ('editoriale', 'cronaca', 'intervista') to see different outputs.
+5. In tester.py, change the "topic" value and the "article_type" parameter ('editoriale', 'cronaca', 'intervista') to see different outputs.
 
 ## Technical Details
 - Project modularization.
