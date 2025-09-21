@@ -1,1 +1,4 @@
 openai
+pydantic
+Jinja2
+markdown

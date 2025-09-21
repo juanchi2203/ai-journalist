@@ -1,57 +1,79 @@
+import os
 import re
 import json
 from datetime import datetime, timedelta, date
 from typing import Literal
 from openai import AsyncOpenAI
 from app.logger import logger
-from app.prompts import editoriale_messages, cronaca_messages, intervista_messages
+from app.schemas import EditorialeSchema, CronacaSchema, IntervistaSchema, SourceExtractedDateSchema
+from app.prompt_jinja import render_system_message, render_user_message
+from app.html_formatter import markdown_to_html, collect_strings
 
-client = AsyncOpenAI()
+client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 async def generate_article(
         article_type: Literal["editoriale", "cronaca", "intervista"],
         article_source: str
 ):
+    ''' Function that generates a news article based on the provided type and source text. '''
 
     logger.info('Extracting source publication date to normalize source text.')
-    extracted_source_date = json.loads(await extract_source_date(article_source))
+    extracted_source_date = json.loads(await _extract_source_date(article_source))
 
     extracted_source_date_str = extracted_source_date['publication_date']
 
     logger.info('Normalizing source text.')
-    normalized_article_source = normalize_source_time(article_source, extracted_source_date_str)
+    normalized_article_source = _normalize_source_time(article_source, extracted_source_date_str)
 
-    article_prompts = {
-        "editoriale": editoriale_messages,
-        "cronaca": cronaca_messages,
-        "intervista": intervista_messages
+    article_schemas = {
+        "editoriale": EditorialeSchema,
+        "cronaca": CronacaSchema,
+        "intervista": IntervistaSchema
     }
 
-    prompt = article_prompts.get(article_type, cronaca_messages)
+    schema = article_schemas[article_type]
 
-    prompt[-1]['content'] = prompt[-1]['content'].format(
+    system_message = render_system_message(article_type)
+    user_message = render_user_message(
+        section=article_type,
         today=str(date.today()),
-        section=article_type.title(),
         source=normalized_article_source
     )
+    prompt = [
+        {"role": "system", "content": system_message},
+        {"role": "user", "content": user_message}
+    ]
+
+    for msg in prompt:
+        print(msg['content'])
 
     try:
         logger.info(f'Generating article. Section: {article_type.title()}')
-        article_generation = await client.chat.completions.create(
+        article_generation = await client.chat.completions.parse(
             messages=prompt,
             model='gpt-4.1',
-            response_format={'type': 'json_object'},
-            temperature=0.3,
-            top_p=0
+            response_format=schema
         )
     except Exception as e:
         raise Exception(f"Error while generating article: {e}")
 
-    return article_generation.choices[0].message.content
+    article_bm = schema.parse_raw(article_generation.choices[0].message.content)
+
+    markdown_list = collect_strings(article_bm)
+
+    html_article = markdown_to_html(markdown_list)
+
+    return html_article
 
 
 
-async def extract_source_date(source: str):
+async def _extract_source_date(source: str):
+    '''
+    Function that extracts the publication date from the source text using an LLM.
+    What for?: To normalize deictic temporal expressions in the source text (e.g., "yesterday", "today", "last week") using absolute dates.
+    This is important to avoid misinterpretations by the LLM when writing the article.
+    The function returns the publication date in 'yyyy/mm/dd' format.
+    '''
 
     user_prompt = """Che giorno è stata pubblicata questa fonte? Risponde seguendo il pattern: 'yyyy/mm/dd'.
 
@@ -76,10 +98,10 @@ async def extract_source_date(source: str):
         }]
 
     try:
-        date_extraction = await client.chat.completions.create(
+        date_extraction = await client.chat.completions.parse(
             messages=messages,
             model='gpt-4o-mini',
-            response_format={'type': 'json_object'},
+            response_format=SourceExtractedDateSchema,
             temperature=0,
             top_p=1
         )
@@ -90,9 +112,11 @@ async def extract_source_date(source: str):
 
 
 
-def normalize_source_time(source: str, publication_date: str):
-    '''Funzione che sostituisce con date assolute i deittici temporali che ci siano nella fonte,
-    in modo tale che non esistano dei rischi di cattiva interpretazione dell'LLM al momento di scrivere l'articolo.'''
+def _normalize_source_time(source: str, publication_date: str):
+    '''
+    Function that normalizes deictic temporal expressions in the source text using the extracted publication date.
+    This is important to avoid misinterpretations by the LLM when writing the article.
+    '''
 
     source_date = datetime.strptime(publication_date, "%Y/%m/%d")
 

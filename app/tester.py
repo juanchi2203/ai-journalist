@@ -23,13 +23,9 @@ Il piano di sicurezza prevede inoltre la suddivisione dell’area dell’evento 
 Lecco, 27 dicembre 2024
     """
 
-    article = json.loads(await generate_article(article_type='editoriale', article_source=topic))
-
-    article_html = format_article_in_html(article)
-
-    print(article_html, article["metadata"])
-
-    return article_html, article['metadata']
+    article = await generate_article(article_type='cronaca', article_source=topic)
+    print(article)
+    return article
 
 if __name__ == "__main__":
     asyncio.run(event_loop())
