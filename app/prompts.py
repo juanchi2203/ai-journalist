@@ -1,13 +1,33 @@
-art_gen_pescc_messages = [
+editoriale_messages = [
     {
         "role": "system",
-        "content": """Sei un giornalista che lavora per Lecco Notizie, un giornale online di Lecco, Italia. Il tuo tono di voce è oggettivo, imparziale e formale. Usi un vocabolario proprio del giornalismo stampa.
+        "content": "Sei un giornalista speciallizzato in editoriali"
+    },
+    {
+        "role": "user",
+        "content": """
+Il tuo lavoro è scrivere un editoriale per la sezione "Editoriale" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
+
+###FONTE###
+{source}
+###END FONTE###
+
+###STRUTTURA DELL'OUTPUT###
+json con le seguenti chiavi: 'headline', 'publication_date', 'summary', 'body', 'metadata'. 
+"""
+    }
+]
+
+cronaca_messages = [
+    {
+        "role": "system",
+        "content": """Sei un giornalista specializzato nel scrivere cronaca. Il tuo tono di voce è oggettivo, imparziale e formale. Usi un vocabolario proprio del giornalismo stampa.
 Sai identificare le informazioni più importanti seguendo le linee guide delle 5 W: Who, What, When, Where, Why.
 """
     },
     {
         "role": "user",
-        "content": """Il tuo lavoro è scrivere un articolo per la sezione "Politica" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
+        "content": """Il tuo lavoro è scrivere un articolo per la sezione "Cronaca" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
 
 ###STRUTTURA DELL'OUTPUT###
 - Titolo
@@ -154,16 +174,16 @@ La tua risposta deve essere formatata in json con le seguenti chiavi: 'headline'
 ]
 
 
-art_gen_sport_messages = [
+intervista_messages = [
     {
         "role": "system",
-        "content": """Sei un giornalista specializzato in sport che lavora per Lecco Notizie, un giornale online di Lecco, Italia.
+        "content": """Sei un giornalista specializzato in interviste.
         Il tuo tono di voce è formale ed entusiasta. Sai identificare le informazioni più importanti seguendo le linee guide delle 5 W: Who, What, When, Where, Why.
         """
     },
     {
         "role": "user",
-        "content": """Il tuo lavoro è scrivere un articolo per la sezione "Sport" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
+        "content": """Il tuo lavoro è scrivere un articolo per la sezione "Interviste" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
 
 ###STRUTTURA DELL'OUTPUT###
 - Titolo
@@ -204,7 +224,7 @@ Calcio Lecco 1912
     },
     {
         "role": "user",
-        "content": """Il tuo lavoro è scrivere un articolo per la sezione "Sport" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
+        "content": """Il tuo lavoro è scrivere un articolo per la sezione "Interviste" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
 
 ###STRUTTURA DELL'OUTPUT###
 - Titolo
@@ -259,125 +279,6 @@ La tua risposta deve essere formatata in json con le seguenti chiavi: 'headline'
 ###FONTE###
 {source}
 ###
-
-###ARTICOLO###
-"""
-    }]
-
-
-art_gen_montagna_messages = [
-    {
-        "role": "system",
-        "content": """Sei un giornalista che lavora per Lecco Notizie, un giornale online di Lecco, Italia. Ti sei specializzato in tutto ciò che riguarda la montagna come tema principale, sia a livello sportivo che culturale e ambientalista. Sei un esperto di montagne lecchese, italiane e internazionali.
-        Il tuo tono di voce è formale ed entusiasta. Sai identificare le informazioni più importanti seguendo le linee guide delle 5 W: Who, What, When, Where, Why.
-        """
-    },
-    {
-        "role": "user",
-        "content": """Il tuo lavoro è scrivere un articolo per la sezione "Montagna" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
-
-###STRUTTURA DELL'OUTPUT###
-- Titolo
-- Data di pubblicazione del tuo articolo in formato giornalistico. Oggi è 2025-01-18.
-- Sommario di 10 parole
-- LUOGO DOVE SUCCESSERO I FATTI - Corpo della notizia. Gerarchia del contenuto: guidati dalla struttura della piramide invertita, in modo tale di presentare l'informazione più importante all'inizio.
-- Metadati: ('metatitle': 'Titolo SEO friendly di 9 parole', 'metadescription': 'Metadescrizione SEO friendly di 20 parole')
-
-La tua risposta deve essere formatata in json con le seguenti chiavi: 'headline', 'publication_date', 'summary', 'body', 'metadata'.
-
-###FONTE###
-COMUNICATO STAMPA
-Un’alba magica sul Crocione del San Martino: lo scatto mozzafiato di Mauro Lanfranchi
-Lecco, 2025-01-16 – Un paesaggio fiabesco, una luce perfetta e la determinazione di cogliere l’attimo. Sono questi gli elementi che hanno reso unico lo scatto realizzato dal fotografo lecchese Mauro Lanfranchi nell’inverno del 2021 sul Crocione del San Martino.
-Dopo giorni di intensa perturbazione, le previsioni indicavano una schiarita, e Lanfranchi ha deciso di cogliere l’occasione per catturare un momento irripetibile. “Era l’inverno del 2021 quando, alle tre di notte, ho iniziato la salita verso il Crocione. Il sentiero era ricoperto da oltre 50 centimetri di neve fresca, un manto candido e intonso che conferiva al paesaggio un’atmosfera magica”, racconta il fotografo.
-Per non alterare la purezza della scena, Lanfranchi ha scelto un percorso alternativo, passando dalla Baita del Falco per evitare di lasciare impronte visibili sulla neve attorno al Crocione. “Ogni dettaglio è fondamentale per una fotografia perfetta, e l’integrità del paesaggio era essenziale per rendere giustizia alla sua bellezza naturale”.
-Dopo tre ore di ascesa, il fotografo ha finalmente raggiunto la vetta e lo spettacolo che si è presentato ai suoi occhi è stato indimenticabile: “La città di Lecco, il Monte Barro e i laghi briantei erano visibili attraverso un suggestivo strato di nubi basse. Poi, il cielo ha iniziato a tingersi di rosa con l’arrivo dell’‘Ora blu’, regalandomi un momento di pura emozione”.
-Questo scatto, frutto di passione, intuizione e fatica, è oggi testimone della bellezza incontaminata delle montagne lecchesi. “Ogni passo è stato ripagato dalla meraviglia di quell’attimo. Ancora una volta, la natura ha saputo regalarmi un’esperienza indimenticabile”, conclude Lanfranchi.
-L’immagine, simbolo della magia dell’inverno in montagna, è ora disponibile per la visione e l’acquisto sul sito ufficiale del fotografo.
-
-###ARTICOLO###
-        """
-},
-    {"role": "assistant",
-     "content": """
-     {
-  "headline": "Alba magica dal Crocione del San Martino, immortalata da Mauro Lanfranchi nel 2021",
-  "publication_date": "16/01/2025",
-  "summary": "Il racconto di uno scatto fotografico che parla di bellezza e fatica. 'Il primo colpo d’occhio fu elettrizzante: un manto di neve intonso di oltre 50 centimetri rendeva l’ambiente circostante un luogo fiabesco'.",
-  "body": "Il racconto di uno scatto fotografico che parla di bellezza e fatica. “Il primo colpo d’occhio fu elettrizzante: un manto di neve intonso di oltre 50 centimetri rendeva l’ambiente circostante un luogo fiabesco”.\n\nLECCO – Certe immagini nascono dalla passione, altre dall’intuito, altre ancora dalla caparbietà di inseguire la luce perfetta. Lo scatto mozzafiato del lecchese Mauro Lanfranchi, che immortala l’alba sul Crocione del San Martino, è la sintesi di tutto questo.\n\n“Era l’inverno del 2021 – racconta il fotografo lecchese – quando decisi di partire alle tre di notte. Una perturbazione aveva interessato la zona per giorni, ma le previsioni indicavano che sarebbe passata e che il paesaggio sarebbe stato avvolto da un candido manto di neve. Non potevo perdere quell’occasione”.\n\nLa salita, resa ancora più impegnativa dalle abbondanti nevicate, iniziò nel cuore della notte. “Giunto alla Cappelletta, ho scelto di proseguire passando dalla Baita del Falco per evitare di lasciare impronte visibili sui dossi circostanti il Crocione. Non volevo interferire con la purezza del paesaggio”, spiega Lanfranchi.\n\nTre ore di fatica, il freddo che si fa pungente, ma poi arriva la ricompensa. “Il primo colpo d’occhio fu elettrizzante: un manto di neve intonso di oltre 50 centimetri rendeva l’ambiente circostante un luogo fiabesco. Sullo sfondo, la città di Lecco, il Monte Barro e i laghi briantei si scorgevano attraverso un suggestivo strato di nubi basse”.\n\nLanfranchi descrive con entusiasmo il momento clou della sua esperienza: “L’apoteosi si è concretizzata con l’arrivo della cosiddetta ‘Ora blu’. Quando il sole inizia a sorgere e il cielo si tinge di un’incredibile luce rosata, è un attimo che lascia senza fiato. È stato un momento magico”.\n\nQuello scatto, oggi condiviso da tanti che lo hanno visto e apprezzato, è il frutto di dedizione e amore per la montagna. “Ancora una volta, l’intuito mi ha dato ragione, e la fatica è stata ampiamente ripagata. Ogni passo in salita è valso la meraviglia di quel momento”, conclude Lanfranchi.",
-  "metadata": {
-  "metatitle": "Alba fiabesca sul San Martino: lo scatto di Lanfranchi",
-  "metadescription": "Mauro Lanfranchi cattura un’alba magica sul Crocione del San Martino, immerso in neve intonsa e luce rosata mozzafiato."
-  }}"""},
-    {
-        "role": "user",
-        "content": """Il tuo lavoro è scrivere un articolo per la sezione "Montagna" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
-
-###STRUTTURA DELL'OUTPUT###
-- Titolo
-- Data di pubblicazione del tuo articolo in formato giornalistico. Oggi è 2025-02-13.
-- Sommario di 10 parole
-- LUOGO DOVE SUCCESSERO I FATTI - Corpo della notizia. Gerarchia del contenuto: guidati dalla struttura della piramide invertita, in modo tale di presentare l'informazione più importante all'inizio.
-- Metadati: ('metatitle': 'Titolo SEO friendly di 9 parole', 'metadescription': 'Metadescrizione SEO friendly di 20 parole')
-
-La tua risposta deve essere formatata in json con le seguenti chiavi: 'headline', 'publication_date', 'summary', 'body', 'metadata'.
-
-###FONTE###
-COMUNICATO STAMPA
-Lecco, 13 febbraio 2025
-
-Il CAI Lecco esprime perplessità sul progetto della strada per i Piani d’Erna
-
-Il Club Alpino Italiano – Sezione di Lecco, a seguito delle recenti dichiarazioni e notizie apparse sulla stampa riguardanti la realizzazione della strada agro-silvo-pastorale Val Boazzo – Piani d’Erna, ha ritenuto opportuno richiedere un incontro con l’amministrazione comunale per un confronto sul progetto.
-
-L’incontro, avvenuto lo scorso 23 gennaio, ha visto la partecipazione del Sindaco di Lecco, Mauro Gattinoni, dell’Assessore Giovanni Cattaneo e di una delegazione del CAI Lecco. Durante il confronto, la nostra Sezione ha espresso una posizione articolata, condividendo alcuni aspetti del progetto ma evidenziando al contempo importanti riserve e preoccupazioni.
-
-Aspetti condivisi
-Il CAI Lecco riconosce che la realizzazione della strada potrebbe rispondere a specifiche necessità, tra cui:
-
-Facilitare operazioni di soccorso in caso di condizioni meteorologiche avverse che impediscano l’uso della funivia e dell’elicottero.
-Supportare interventi di emergenza, come lo spegnimento di incendi boschivi.
-Garantire un accesso ai mezzi e ai materiali per la gestione dell’allevamento e del pascolo, contribuendo a mantenere vivo il paesaggio agro-pastorale della zona.
-Consentire trasporti occasionali per la ristrutturazione di immobili esistenti con l’obiettivo di migliorare la ricettività turistica sostenibile dei Piani d’Erna.
-Perplessità e criticità
-Nonostante le finalità sopra indicate, il CAI Lecco esprime forti riserve sul progetto, in particolare riguardo ai seguenti aspetti:
-
-La possibilità che la strada venga utilizzata per finalità diverse da quelle dichiarate, favorendo un traffico indiscriminato di veicoli privati.
-Il rischio di un significativo aumento dell’afflusso di moto, con conseguenti impatti negativi sull’ambiente e sulla tranquillità della zona.
-La vulnerabilità del tracciato a condizioni invernali avverse, con la possibile formazione di ghiaccio che renderebbe la strada di difficile percorribilità.
-Il timore che, attraverso deroghe successive, l’infrastruttura perda il suo carattere limitato e diventi di fatto un’arteria di accesso più ampia, aprendo la strada ad altri progetti simili in aree attualmente non infrastrutturate.
-Conclusioni
-Il CAI Lecco accoglie con prudenza l’idea della strada, ribadendo che essa non deve trasformarsi in un’arteria accessibile a tutti, bensì rimanere un’infrastruttura finalizzata a necessità documentate ed emergenze. Riteniamo essenziale preservare il valore naturalistico e paesaggistico dei Piani d’Erna, mantenendo il loro carattere di area priva di traffico veicolare e privilegiando lo sviluppo di modalità di trasporto sostenibili, come il potenziamento del trasporto a fune e l’agevolazione della teleferica per residenti e proprietari.
-
-CAI Lecco – Club Alpino Italiano, Sezione di Lecco
-
-###ARTICOLO###
-        """
-    },
-    {
-        "role": "assistant",
-        "content": """{"headline": "Le perplessità del Cai Lecco sul progetto della strada per i Piani d’Erna",
-"publication_date": "13/02/2025",
-"summary": "Una delegazione del Cai ha incontrato nei giorni scorsi il sindaco Gattinoni e l’assessore Cattaneo. “Accettiamo l’idea della strada con delle riserve: una strada non per tutti”",
-"body": "LECCO – Riceviamo e pubblichiamo il comunicato stampa a firma della presidente del Cai Lecco Adriana Baruffini in merito ad alcune riflessioni sul progetto della strada agro-silvo-pastorale Val Boazzo – Piani d’Erna.\n\n“Dopo gli annunci comparsi sulla stampa online fra dicembre 2024 e gennaio 2025 riguardanti la nuova strada di collegamento agro-silvo-pastorale fra i Piani d’Erna e la provinciale 63 attraverso la val Boazzo, il CAI Lecco ha chiesto al Sindaco della città un incontro di chiarimento sui contenuti del progetto. A monte i rapporti fra CAI Lecco e Comune sul tema dei sentieri e, nello specifico, la partecipazione di entrambi al progetto interreg “Beyond snow” (gestito da Legambiente e CIPRA) nel quale i Piani d’Erna assurgono a modello per uno sviluppo sostenibile, dal punto di vista ambientale ed economico, di luoghi in passato interessati dallo sci su pista.\n\nL’incontro si è svolto il 23 gennaio, alla presenza del sindaco, dell’assessore Giovanni Cattaneo e di una delegazione del CAI Lecco. Di seguito le posizioni sostenute dalla nostra sezione.\n\nCondividiamo la sistemazione del tracciato con le seguenti finalità:\n\noperazioni di soccorso in condizioni che non consentono l’utilizzo della funivia e dell’elicottero (situazioni meteorologiche avverse, in particolare vento forte);\nemergenza “incendi”. La strada non può essere oggettivamente considerata una pista tagliafuoco ma potrebbe favorire lo spegnimento di incendi anche in località limitrofe;\nsituazioni di emergenza in momenti di non funzionamento della funivia per guasti o revisioni;\naccesso di mezzi e materiali per sostenere le pratiche di pascolo, allevamento e trasformazione dei prodotti caseari, allo scopo di facilitare il ritorno di attività agricole e pastorali e contenere l’avanzata del bosco;\naccesso di mezzi e materiali per qualche ristrutturazione di immobili già esistenti allo scopo di aumentare la ricettività dei Piani d’Erna nell’ottica di un turismo rispettoso della natura e dell’ambiente, rivolto a famiglie ma anche a scuole, comunità e gruppi, distribuito su tutto l’anno. Potrebbe così essere superata la frequentazione di massa dei turisti della domenica che nei soli mesi estivi prendono d’assalto le uniche due strutture ricettive attualmente esistenti.\n\nNon condividiamo:\n\nche la strada e quindi l’accessibilità carrabile sia considerata un diritto di chi ha proprietà quali immobili o terreni in quota. L’idea del quartiere residenziale progettato nel 1962, abitabile dai lecchesi tutto l’anno e accessibile unicamente tramite funivia (per il quale la società SPER aveva a suo tempo acquisito e lottizzato terreni), non si è infatti realizzata, e i Piani d’Erna sono diventati quasi subito un luogo di seconde case. Alcuni articoli online sembrano suggerire che la strada toglierebbe da un lungo isolamento i 15 residenti, ma occorre chiarire che gran parte sono “residenti sulla carta”, quelli reali sono meno della metà e di questi solo 2 abitano costantemente la località.\nDubbi e timori\n\nIl tracciato della strada è esposto totalmente a nord, e prevedibilmente nel periodo invernale la strada stessa potrebbe di fatto non essere percorribile a causa del ghiaccio;\nTemiamo un aumento esponenziale dell’afflusso di moto, difficilmente controllabile per ovvie ragioni;\nCi preoccupa il noto meccanismo delle deroghe che potrebbero finire per rendere percorribile da molti utenti una strada che auspichiamo nasca come aperta solo a pochi e per documentate necessità ed emergenze;\nNon vorremmo che la nuova strada servisse da grimaldello per aprire analoghi percorsi o similari collegamenti ciclabili (nati anche dall’allargamento di sentieri esistenti) in altre zone non “infrastrutturate” del nostro territorio (Forcella di Olino, Passo del Giuff, Passo del Fo… l’elenco potrebbe essere molto lungo).\nConclusioni\n\nAccettiamo l’idea della strada con tutte le riserve evidenziate, in sintesi una strada non per tutti;\nRicordiamo che Erna è soprattutto un pascolo da preservare contro l’avanzata del bosco. Il suo fascino sta anche nell’assenza di auto, nel carattere di sobrietà unita a una certa “scomodità” ormai difficile da trovare nelle località di montagna;\nSosteniamo nel contempo il potenziamento con tutte le modalità possibili del trasporto a fune prevedendo agevolazioni ad hoc per residenti e proprietari sia per la funivia che per il trasporto merci tramite la teleferica.",
-"metadata": {"metatitle": "", "metadescription": ""}}
-        """
-    },
-    {
-        "role": "user",
-        "content": """Il tuo lavoro è scrivere un articolo per la sezione "{section}" del giornale partendo dalla fonte indicata alla fine di questa istruzione.
-
-###STRUTTURA DELL'OUTPUT###
-- Titolo
-- Data di pubblicazione del tuo articolo in formato giornalistico. Oggi è {today}.
-- Sommario di 10 parole
-- LUOGO DOVE SUCCESSERO I FATTI - Corpo della notizia. Gerarchia del contenuto: guidati dalla struttura della piramide invertita, in modo tale di presentare l'informazione più importante all'inizio.
-- Metadati: ('metatitle': 'Titolo SEO friendly di 9 parole', 'metadescription': 'Metadescrizione SEO friendly di 20 parole')
-
-La tua risposta deve essere formatata in json con le seguenti chiavi: 'headline', 'publication_date', 'summary', 'body', 'metadata'.
-
-###FONTE###
-{source}
 
 ###ARTICOLO###
 """

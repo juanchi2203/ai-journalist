@@ -1,7 +1,7 @@
 import asyncio
 import json
-from modules.article_generator_handler.article_generator import generate_article
-from modules.article_generator_handler.html_formatter import format_article_in_html
+from app.news_writer import generate_article
+from app.html_formatter import format_article_in_html
 
 
 async def event_loop():
@@ -23,7 +23,7 @@ Il piano di sicurezza prevede inoltre la suddivisione dell’area dell’evento 
 Lecco, 27 dicembre 2024
     """
 
-    article = json.loads(await generate_article(article_type='societa', article_source=topic))
+    article = json.loads(await generate_article(article_type='editoriale', article_source=topic))
 
     article_html = format_article_in_html(article)
 
@@ -31,4 +31,5 @@ Lecco, 27 dicembre 2024
 
     return article_html, article['metadata']
 
-asyncio.run(event_loop())
+if __name__ == "__main__":
+    asyncio.run(event_loop())

@@ -3,14 +3,13 @@ import json
 from datetime import datetime, timedelta, date
 from typing import Literal
 from openai import AsyncOpenAI
-from modules.article_generator_handler.logger import logger
-from modules.article_generator_handler.prompts import art_gen_pescc_messages, art_gen_sport_messages,\
-art_gen_montagna_messages
+from app.logger import logger
+from app.prompts import editoriale_messages, cronaca_messages, intervista_messages
 
 client = AsyncOpenAI()
 
 async def generate_article(
-        article_type: Literal["societa", "cronaca", "sport", "cultura", "economia", "montagna", "politica"],
+        article_type: Literal["editoriale", "cronaca", "intervista"],
         article_source: str
 ):
 
@@ -23,15 +22,12 @@ async def generate_article(
     normalized_article_source = normalize_source_time(article_source, extracted_source_date_str)
 
     article_prompts = {
-        "politica": art_gen_pescc_messages,
-        "economia": art_gen_pescc_messages,
-        "societa": art_gen_pescc_messages,
-        "cultura": art_gen_pescc_messages,
-        "cronaca": art_gen_pescc_messages,
-        "sport": art_gen_sport_messages
+        "editoriale": editoriale_messages,
+        "cronaca": cronaca_messages,
+        "intervista": intervista_messages
     }
 
-    prompt = article_prompts.get(article_type, art_gen_montagna_messages)
+    prompt = article_prompts.get(article_type, cronaca_messages)
 
     prompt[-1]['content'] = prompt[-1]['content'].format(
         today=str(date.today()),
@@ -43,7 +39,7 @@ async def generate_article(
         logger.info(f'Generating article. Section: {article_type.title()}')
         article_generation = await client.chat.completions.create(
             messages=prompt,
-            model='gpt-4o-mini',
+            model='gpt-4.1',
             response_format={'type': 'json_object'},
             temperature=0.3,
             top_p=0
@@ -73,7 +69,7 @@ async def extract_source_date(source: str):
     messages = [{
         "role": "system",
         "content": "Sei un analista di fonti di notizie."
-    },
+        },
         {
             "role": "user",
             "content": user_prompt
